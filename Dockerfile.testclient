@@ -1,0 +1,9 @@
+FROM amazoncorretto:17
+
+COPY TriviaServer-1.0-SNAPSHOT-all.jar /app/TriviaServer-1.0-SNAPSHOT-all.jar
+COPY test-client.sh /app/test-client.sh
+
+WORKDIR /app
+RUN chmod +x test-client.sh
+
+ENTRYPOINT ["/app/test-client.sh"]

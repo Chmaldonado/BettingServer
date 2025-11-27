@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- JDBC connection settings -->
+        <property name="hibernate.connection.url">
+            jdbc:mysql://localhost:3307/bettingdb?useSSL=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=UTC
+        </property>
+        <property name="hibernate.connection.username">bettinguser</property>
+        <property name="hibernate.connection.password">bettingpass</property>
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+
+        <!-- Optional: show SQL in console while developing -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+
+        <!-- Schema management:
+             update = create missing tables / columns but don't drop.
+             For dev this is convenient; for production you'd usually use validate or none. -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- Connection pool (very basic built-in pool) -->
+        <property name="hibernate.connection.pool_size">5</property>
+
+    </session-factory>
+</hibernate-configuration>

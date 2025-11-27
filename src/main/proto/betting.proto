@@ -1,0 +1,61 @@
+syntax = "proto3";
+
+package edu.augusta.sccs.betting;
+
+option java_package = "edu.augusta.sccs.betting";
+option java_multiple_files = true;
+
+// Enum for bet selection
+enum BetSelection {
+  HOME = 0;
+  AWAY = 1;
+  DRAW = 2;
+}
+
+// Request to get odds for an event
+message OddsRequest {
+  string event_id = 1;
+}
+
+// Odds update message
+message OddsUpdate {
+  string event_id = 1;
+  double home_odds = 2;
+  double away_odds = 3;
+  double draw_odds = 4;
+  int64 timestamp_ms = 5;  
+
+}
+
+// Request to place a bet
+message PlaceBetRequest {
+  string user_id = 1;
+  string event_id = 2;
+  int64 amount_cents = 3;
+  BetSelection selection = 4;  // Using enum here
+  string idempotency_key = 5;
+}
+
+// Response after placing a bet
+message PlaceBetResponse {
+  string bet_id = 1;
+  string status = 2;
+}
+
+// Request to get bet status
+message GetBetStatusRequest {
+  string bet_id = 1;
+}
+
+// Response with bet status
+message GetBetStatusResponse {
+  string bet_id = 1;
+  string status = 2;
+}
+
+// Betting service definition
+service BettingService {
+  rpc StreamOdds(OddsRequest) returns (stream OddsUpdate);
+  rpc PlaceBet(PlaceBetRequest) returns (PlaceBetResponse);
+  rpc GetBetStatus(GetBetStatusRequest) returns (GetBetStatusResponse);
+}

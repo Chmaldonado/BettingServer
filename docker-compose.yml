@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  betting-mysql:
+    image: mysql:8.0
+    container_name: betting-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: bettingdb
+      MYSQL_USER: bettinguser
+      MYSQL_PASSWORD: bettingpass
+    ports:
+      - "3307:3306"   # IMPORTANT: avoids conflict with trivia db
+    command:
+      - --default-authentication-plugin=mysql_native_password
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - betting_mysql_data:/var/lib/mysql
+
+volumes:
+  betting_mysql_data:
